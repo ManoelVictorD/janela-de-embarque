@@ -42,9 +42,7 @@ class Config:
             # OpenAPI desligada em prod por padrão (15/12); JANELA_DOCS
             # explícito (true/false) sempre prevalece sobre o padrão.
             docs=(
-                os.environ.get(
-                    "JANELA_DOCS", "true" if ambiente != "prod" else "false"
-                )
+                os.environ.get("JANELA_DOCS", "true" if ambiente != "prod" else "false")
                 .strip()
                 .lower()
                 == "true"
