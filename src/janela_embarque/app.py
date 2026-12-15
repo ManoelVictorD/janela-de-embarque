@@ -60,6 +60,11 @@ class RateLimit:
     def permitir(self, chave: str) -> bool:
         agora = time.monotonic()
         with self._lock:
+            if len(self._janelas) > 10_000:
+                for k in [k for k, j in self._janelas.items() if not j or agora - j[-1] > 60]:
+                    del self._janelas[k]
+                while len(self._janelas) > 10_000 and chave not in self._janelas:
+                    self._janelas.pop(next(iter(self._janelas)))
             janela = self._janelas[chave]
             while janela and agora - janela[0] > 60:
                 janela.popleft()
@@ -96,6 +101,15 @@ def _bool(valor: Any, padrao: bool) -> bool:
     raise HTTPException(status_code=422, detail="campo booleano inválido")
 
 
+def _com_headers(resposta):  # headers também em 413/429 (15/12)
+    resposta.headers["X-Content-Type-Options"] = "nosniff"
+    resposta.headers["X-Frame-Options"] = "DENY"
+    resposta.headers["Referrer-Policy"] = "no-referrer"
+    resposta.headers["Cache-Control"] = "no-store"
+    resposta.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+    return resposta
+
+
 def create_app(config: Config | None = None) -> FastAPI:
     cfg = config or Config.do_ambiente()
     app = FastAPI(
@@ -117,20 +131,14 @@ def create_app(config: Config | None = None) -> FastAPI:
     async def protecoes(request: Request, call_next):  # type: ignore[no-untyped-def]
         tamanho = request.headers.get("content-length")
         if tamanho and tamanho.isdigit() and int(tamanho) > cfg.max_body_bytes:
-            return JSONResponse({"detail": "corpo grande demais"}, status_code=413)
+            return _com_headers(JSONResponse({"detail": "corpo grande demais"}, status_code=413))
         cliente = request.client.host if request.client else "desconhecido"
         if request.url.path.startswith("/v1/") and not limite.permitir(cliente):
-            return JSONResponse({"detail": "muitas consultas; aguarde um minuto"}, status_code=429)
-        resposta = await call_next(request)
-        resposta.headers["X-Content-Type-Options"] = "nosniff"
-        resposta.headers["X-Frame-Options"] = "DENY"
-        resposta.headers["Referrer-Policy"] = "no-referrer"
-        resposta.headers["Cache-Control"] = "no-store"
-        resposta.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
-        return resposta
+            return _com_headers(JSONResponse({"detail": "muitas consultas; aguarde um minuto"}, status_code=429))
+        return _com_headers(await call_next(request))
 
     def exigir_chave(x_api_key: str | None) -> None:
-        if cfg.api_key and not hmac.compare_digest(x_api_key or "", cfg.api_key):
+        if cfg.api_key and not hmac.compare_digest((x_api_key or "").encode(), cfg.api_key.encode()):
             raise HTTPException(status_code=401, detail="chave de API inválida ou ausente")
 
     @app.exception_handler(Exception)

@@ -23,7 +23,7 @@ class Config:
     api_key: str = ""
     rate_limit_por_minuto: int = 120
     max_body_bytes: int = 65_536
-    docs: bool = True
+    docs: bool = False
 
     @classmethod
     def do_ambiente(cls) -> Config:
@@ -39,5 +39,5 @@ class Config:
             api_key=api_key,
             rate_limit_por_minuto=_inteiro("JANELA_RATE_LIMIT_PER_MINUTE", 120, 1, 10_000),
             max_body_bytes=_inteiro("JANELA_MAX_BODY_BYTES", 65_536, 1_024, 1_048_576),
-            docs=os.environ.get("JANELA_DOCS", "true").strip().lower() == "true",
+            docs=os.environ.get("JANELA_DOCS", "true" if ambiente != "prod" else "false").strip().lower() == "true", # OpenAPI desligada em prod por padrão (15/12)
         )
