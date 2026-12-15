@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="janela-de-embarque: a hora recomendada de chegada ao aeroporto por aeroporto e dia, cruzando pico de dezembro, chuva no trajeto e horário do voo.">
+<title>janela-de-embarque — chegue na hora certa, nem cedo demais</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="selo" aria-hidden="true">✈</span>
+    <div>
+      <h1>janela-de-embarque</h1>
+      <p>Dia de pico não é dia normal — a sua hora de chegada também não deveria ser</p>
+    </div>
+  </div>
+  <div class="contadores" aria-label="Resumo da base">
+    <div><strong id="contador-aeroportos">–</strong><span>aeroportos na base</span></div>
+    <div><strong>22/12</strong><span>pico máximo (BSB)</span></div>
+    <div><strong id="contador-calculos">0</strong><span>cálculos aqui</span></div>
+  </div>
+</header>
+
+<div class="faixa" role="note">
+  <strong>Dezembro é pico recorde:</strong> só Brasília espera cerca de
+  <strong>1,5 milhão de passageiros</strong> no mês, com pico de cerca de
+  <strong>51 mil em 22/12</strong>. A recomendação genérica trata esse dia
+  como um dia qualquer — esta janela, não. Estimativa declarada, com
+  dados versionados e editáveis; o cálculo roda <strong>só no seu navegador</strong>.
+</div>
+
+<main>
+  <section class="painel" aria-labelledby="titulo-calculadora">
+    <div class="painel-cabecalho">
+      <h2 id="titulo-calculadora">Sua janela de embarque</h2>
+      <span class="mono">GET /v1/janela</span>
+    </div>
+
+    <div class="atalhos">
+      <span>Testar um cenário:</span>
+      <button type="button" data-cenario="0">BSB no pico 22/12</button>
+      <button type="button" data-cenario="1">BSB em dia normal</button>
+      <button type="button" data-cenario="2">GRU internacional + chuva</button>
+      <button type="button" data-cenario="3">CGH sexta de manhã</button>
+    </div>
+
+    <div class="grade-campos">
+      <div>
+        <label class="rotulo" for="aeroporto">Aeroporto</label>
+        <select id="aeroporto"></select>
+      </div>
+      <div>
+        <label class="rotulo" for="data-voo">Data do voo</label>
+        <input id="data-voo" type="date" value="2026-12-22">
+      </div>
+      <div>
+        <label class="rotulo" for="hora-voo">Hora do voo</label>
+        <input id="hora-voo" type="time" value="10:30">
+      </div>
+      <div>
+        <label class="rotulo" for="tipo">Tipo de voo</label>
+        <select id="tipo">
+          <option value="domestico">Doméstico</option>
+          <option value="internacional">Internacional</option>
+        </select>
+      </div>
+      <div>
+        <label class="rotulo" for="chuva">Chuva no trajeto (mm)</label>
+        <input id="chuva" type="number" min="0" max="300" step="0.5" value="0">
+      </div>
+      <div>
+        <label class="rotulo" for="trajeto">Trajeto até o aeroporto (min)</label>
+        <input id="trajeto" type="number" min="5" max="600" step="5" value="50">
+      </div>
+    </div>
+
+    <div class="opcoes">
+      <label><input id="bagagem" type="checkbox"> Bagagem despachada</label>
+      <label><input id="checkin" type="checkbox" checked> Check-in on-line feito</label>
+      <label><input id="mobilidade" type="checkbox"> Assistência de mobilidade</label>
+    </div>
+
+    <button id="botao-calcular" type="button">Calcular minha janela</button>
+    <p id="mensagem" class="mensagem" role="status"></p>
+
+    <div id="resultado" class="resultado" hidden>
+      <div class="quadro-voo">
+        <div class="quadro-linha">
+          <span class="quadro-rotulo">SAIR DE CASA ATÉ</span>
+          <strong id="res-sair" class="quadro-hora">--:--</strong>
+        </div>
+        <div class="quadro-linha destaque">
+          <span class="quadro-rotulo">CHEGAR AO AEROPORTO ATÉ</span>
+          <strong id="res-chegar" class="quadro-hora">--:--</strong>
+        </div>
+        <div class="quadro-linha">
+          <span class="quadro-rotulo">VOO</span>
+          <strong id="res-voo" class="quadro-hora">--:--</strong>
+        </div>
+      </div>
+      <p id="res-resumo" class="res-resumo"></p>
+      <div id="res-barras" class="barras" aria-label="Decomposição da antecedência"></div>
+      <p id="res-comparacao" class="res-comparacao"></p>
+    </div>
+
+    <h3>Resposta (JSON, como a API devolve)</h3>
+    <pre id="json" class="json" tabindex="0">{}</pre>
+  </section>
+
+  <section class="explicacao">
+    <article>
+      <h2>Como a janela é calculada</h2>
+      <p>Base por tipo de voo e porte do aeroporto, mais o extra do
+      <strong>pico do dia</strong> (22/12 é o maior), o extra do horário
+      de pico, bagagem e check-in no balcão. A <strong>chuva estica o
+      trajeto</strong>, não a antecedência dentro do aeroporto — por isso
+      ela mexe na hora de sair de casa.</p>
+    </article>
+    <article>
+      <h2>Endpoints</h2>
+      <ul class="mono lista-endpoints">
+        <li>GET /v1/janela?aeroporto=BSB&amp;data=2026-12-22&amp;hora_voo=10:30</li>
+        <li>POST /v1/janela (JSON)</li>
+        <li>GET /v1/aeroportos · /v1/pico · /v1/metodologia</li>
+        <li>GET /openapi.json · GET /health</li>
+      </ul>
+    </article>
+    <article>
+      <h2>Limite honesto</h2>
+      <p>É <strong>estimativa declarada</strong> sobre dados embarcados
+      versionados e editáveis (<span class="mono">data/aeroportos.json</span>) —
+      não é recomendação oficial do aeroporto nem da companhia. Confirme
+      sempre o horário limite de check-in e embarque no bilhete.</p>
+      <p class="nota">Projeto de código aberto (MIT):
+      <a href="https://github.com/ManoelVictorD/janela-de-embarque">github.com/ManoelVictorD/janela-de-embarque</a></p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p>janela-de-embarque · código aberto · demonstração 100% no navegador · dados <span id="versao-dados">—</span></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

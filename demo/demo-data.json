@@ -1,0 +1,174 @@
+{
+  "versao_dados": "2026.12.15-1",
+  "atualizado_em": "2026-12-15",
+  "natureza": "estimativa declarada, editável e versionada — não é dado oficial de aeroporto, companhia aérea ou órgão público",
+  "fonte_dor": {
+    "data": "2026-12",
+    "descricao": "Dezembro tem pico recorde nos aeroportos brasileiros; em Brasília são cerca de 1,5 milhão de passageiros no mês, com pico de cerca de 51 mil em 22/12. A recomendação genérica de chegada não distingue dia de pico de dia normal.",
+    "uso": "único fato externo usado; todos os demais números deste arquivo são parâmetros de estimativa do modelo, declarados como tal"
+  },
+  "aeroportos": [
+    {
+      "cidade": "Brasília",
+      "fator_pico": 1.15,
+      "iata": "BSB",
+      "nome": "Aeroporto Internacional de Brasília",
+      "observacao": "pico de dezembro de cerca de 51 mil passageiros em 22/12 (fonte da dor)",
+      "porte": "hub",
+      "uf": "DF"
+    },
+    {
+      "cidade": "Guarulhos",
+      "fator_pico": 1.2,
+      "iata": "GRU",
+      "nome": "Aeroporto Internacional de São Paulo/Guarulhos",
+      "observacao": "maior hub internacional do país (parâmetro de estimativa)",
+      "porte": "hub",
+      "uf": "SP"
+    },
+    {
+      "cidade": "São Paulo",
+      "fator_pico": 1.1,
+      "iata": "CGH",
+      "nome": "Aeroporto de São Paulo/Congonhas",
+      "observacao": "pico de ponte aérea em dias úteis (parâmetro de estimativa)",
+      "porte": "grande",
+      "uf": "SP"
+    },
+    {
+      "cidade": "Campinas",
+      "fator_pico": 1.05,
+      "iata": "VCP",
+      "nome": "Aeroporto Internacional de Viracopos",
+      "observacao": "hub de conexões (parâmetro de estimativa)",
+      "porte": "grande",
+      "uf": "SP"
+    },
+    {
+      "cidade": "Rio de Janeiro",
+      "fator_pico": 1.1,
+      "iata": "GIG",
+      "nome": "Aeroporto Internacional do Rio de Janeiro/Galeão",
+      "observacao": "pico de verão e festas (parâmetro de estimativa)",
+      "porte": "hub",
+      "uf": "RJ"
+    },
+    {
+      "cidade": "Rio de Janeiro",
+      "fator_pico": 1.05,
+      "iata": "SDU",
+      "nome": "Aeroporto Santos Dumont",
+      "observacao": "voos domésticos centrais (parâmetro de estimativa)",
+      "porte": "grande",
+      "uf": "RJ"
+    },
+    {
+      "cidade": "Confins",
+      "fator_pico": 1.05,
+      "iata": "CNF",
+      "nome": "Aeroporto Internacional de Belo Horizonte/Confins",
+      "observacao": "trajeto longo a partir da capital (parâmetro de estimativa)",
+      "porte": "grande",
+      "uf": "MG"
+    },
+    {
+      "cidade": "Salvador",
+      "fator_pico": 1.1,
+      "iata": "SSA",
+      "nome": "Aeroporto Internacional de Salvador",
+      "observacao": "pico de verão no Nordeste (parâmetro de estimativa)",
+      "porte": "grande",
+      "uf": "BA"
+    },
+    {
+      "cidade": "Recife",
+      "fator_pico": 1.05,
+      "iata": "REC",
+      "nome": "Aeroporto Internacional do Recife",
+      "observacao": "hub do Nordeste (parâmetro de estimativa)",
+      "porte": "grande",
+      "uf": "PE"
+    },
+    {
+      "cidade": "Fortaleza",
+      "fator_pico": 1.05,
+      "iata": "FOR",
+      "nome": "Aeroporto Internacional de Fortaleza",
+      "observacao": "pico de verão (parâmetro de estimativa)",
+      "porte": "grande",
+      "uf": "CE"
+    },
+    {
+      "cidade": "Porto Alegre",
+      "fator_pico": 1.0,
+      "iata": "POA",
+      "nome": "Aeroporto Internacional de Porto Alegre",
+      "observacao": "parâmetro de estimativa",
+      "porte": "grande",
+      "uf": "RS"
+    },
+    {
+      "cidade": "São José dos Pinhais",
+      "fator_pico": 1.0,
+      "iata": "CWB",
+      "nome": "Aeroporto Internacional de Curitiba",
+      "observacao": "parâmetro de estimativa",
+      "porte": "grande",
+      "uf": "PR"
+    },
+    {
+      "cidade": "Florianópolis",
+      "fator_pico": 1.1,
+      "iata": "FLN",
+      "nome": "Aeroporto Internacional de Florianópolis",
+      "observacao": "pico de verão (parâmetro de estimativa)",
+      "porte": "medio",
+      "uf": "SC"
+    },
+    {
+      "cidade": "Manaus",
+      "fator_pico": 1.0,
+      "iata": "MAO",
+      "nome": "Aeroporto Internacional de Manaus",
+      "observacao": "parâmetro de estimativa",
+      "porte": "medio",
+      "uf": "AM"
+    },
+    {
+      "cidade": "Belém",
+      "fator_pico": 1.0,
+      "iata": "BEL",
+      "nome": "Aeroporto Internacional de Belém",
+      "observacao": "chuva frequente no trajeto (parâmetro de estimativa)",
+      "porte": "medio",
+      "uf": "PA"
+    },
+    {
+      "cidade": "Goiânia",
+      "fator_pico": 1.0,
+      "iata": "GYN",
+      "nome": "Aeroporto de Goiânia",
+      "observacao": "parâmetro de estimativa",
+      "porte": "medio",
+      "uf": "GO"
+    },
+    {
+      "cidade": "Vitória",
+      "fator_pico": 0.95,
+      "iata": "VIX",
+      "nome": "Aeroporto de Vitória",
+      "observacao": "parâmetro de estimativa",
+      "porte": "medio",
+      "uf": "ES"
+    },
+    {
+      "cidade": "São Gonçalo do Amarante",
+      "fator_pico": 1.05,
+      "iata": "NAT",
+      "nome": "Aeroporto Internacional de Natal",
+      "observacao": "pico de verão (parâmetro de estimativa)",
+      "porte": "medio",
+      "uf": "RN"
+    }
+  ]
+}

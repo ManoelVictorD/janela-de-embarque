@@ -1,0 +1,54 @@
+# Matriz de testes (A65) — janela-de-embarque
+
+Todas as camadas possíveis, cada uma com teste/evidência, N/A
+justificado por superfície inexistente ou GAP nomeado com dono e
+prazo — nunca N/A por improbabilidade. Referência: matriz canônica
+do programa (40 camadas) e baseline v2.21.
+
+| # | Camada | Teste / evidência / N/A / GAP |
+|---|---|---|
+| 1 | Unidade | 92 testes pytest (motor, API, CLI, demo, adversarial) em CI bloqueante |
+| 2 | Componente | Motor isolado testado por função (pico, chuva, horário) sem HTTP |
+| 3 | Integração | API + núcleo + dados embarcados via TestClient; CLI sobre o mesmo núcleo |
+| 4 | Contrato/API | OpenAPI publicado e testado (`/openapi.json` com as rotas); GET≡POST cobrado por teste |
+| 5 | Sistema | Fluxo completo: CLI e API devolvem a mesma janela do cenário BSB 22/12 |
+| 6 | E2E/UI | Demo no Chromium headless (console_check) clicando cenários e calculando |
+| 7 | Acessibilidade | HTML semântico, labels ligados aos campos, foco visível, contraste tinta/creme; GAP nomeado: auditoria axe automatizada — dono mantenedor, prazo próximo ciclo |
+| 8 | Visual/regressão | Identidade conferida por teste (paleta própria); GAP nomeado: screenshot diff — dono mantenedor, prazo próximo ciclo |
+| 9 | Performance | Motor O(1) sem I/O por consulta; demo estática sem recursos externos |
+| 10 | Carga | Rate limit por IP testado (429); sem estado compartilhado além da janela de limite |
+| 11 | Estresse | Tetos de corpo (413), faixas fechadas de entrada e teto de antecedência testados |
+| 12 | Soak | N/A parcial: processo sem estado nem vazamento por desenho; janela do rate limit expira em 60 s |
+| 13 | Spike | Rate limit absorve pico súbito com 429 e recuperação automática |
+| 14 | Segurança SAST | Semgrep + CodeQL security-extended bloqueantes no CI |
+| 15 | Segurança DAST | ZAP baseline semanal/no push contra a demo publicada (gate em HIGH) |
+| 16 | Segurança IAST | N/A — sem runtime instrumentável aplicável a API sem estado/dados |
+| 17 | SCA | pip-audit, Trivy fs+imagem, Socket.dev, Dependabot com cooldown, SBOM CycloneDX no CI |
+| 18 | Secret scan | Gitleaks (histórico) + TruffleHog --results=verified,unknown + pre-commit + push protection |
+| 19 | Fuzz | Atheris 60 s no CI sobre o motor com entradas adversariais |
+| 20 | Pentest | N/A autenticado — sem login/dados (ASVS L1); testes adversariais cobrem a superfície pública |
+| 21 | Mutação | GAP nomeado: mutation testing do motor — dono mantenedor, prazo próximo ciclo |
+| 22 | Property-based | Invariantes no fuzz (antecedência entre piso e teto, formato de hora); GAP nomeado: Hypothesis dedicado — dono mantenedor, prazo próximo ciclo |
+| 23 | Snapshot | Resposta do cenário BSB 22/12 fixada por teste (172 min, 07:38) |
+| 24 | Compatibilidade | Python 3.12; demo HTML/CSS/JS sem framework, testada em Chromium |
+| 25 | Dispositivo | Layout responsivo com grade fluida; sem sensores nem touch especial |
+| 26 | Responsivo | Breakpoints testados por CSS (grade auto-fit, barras empilham no mobile) |
+| 27 | Offline/PWA | N/A — demo estática sem PWA nem sincronização; nada para sincronizar |
+| 28 | Migração/dados | Dados versionados em JSON; troca de versão é commit revisado, rollback = revert |
+| 29 | Contrato de dados | Schema mínimo do JSON validado na carga (IATA único, lista presente); demo≡base cobrado por teste |
+| 30 | Backup/restore | Sem banco; restore = redeploy do commit íntegro (INCIDENT-RESPONSE) |
+| 31 | Caos/resiliência | Sem dependência externa em runtime; erro genérico 500 sem vazar detalhe |
+| 32 | Observabilidade | Uptime horário da demo com issue de alerta; health endpoint; sem PII em log |
+| 33 | Aceitação/UAT | Critério da dor: pico 22/12 pede mais que dia normal, com decomposição — testado |
+| 34 | Regressão | Suíte completa a cada push/PR no CI bloqueante |
+| 35 | Smoke/sanidade | CLI smoke no CI (aeroportos + janela BSB) e uptime pós-deploy |
+| 36 | Exploratório | Cenários da demo exercitados no console-check (4 cenários + manual) |
+| 37 | i18n | pt-BR integral; datas ISO e horas HH:MM sem ambiguidade de fuso (hora local do voo) |
+| 38 | Usabilidade | Cenários de um clique, erro recuperável com mensagem, comparação com dia normal |
+| 39 | Conformidade LGPD | Sem dado pessoal coletado, gravado ou logado; minimização por construção |
+| 40 | Firmware/HIL | N/A — superfície inexistente (sem firmware nem hardware) |
+
+Evidência executável: `python -m pytest -q` (92 testes),
+`python scripts/console_check.py` (console silencioso, A39) e os
+workflows bloqueantes em `.github/workflows/` (CI, secret-scan, ZAP,
+Scorecard, fuzz, socket, pre-commit, uptime, canary-trava).

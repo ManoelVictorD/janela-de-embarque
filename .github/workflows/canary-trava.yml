@@ -1,0 +1,42 @@
+# Trava do canário (A49/A56, regra 39): o README e o THREAT-MODEL têm
+# que carregar a URL https do canary token — ou, enquanto a geração
+# estiver travada, a ressalva registrada nomeada nos dois arquivos.
+# Verificação só por leitura dos arquivos: a URL do canário NUNCA é
+# acessada por esta trava (acessar dispararia o alarme).
+name: Canary trava (A49)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary-trava:
+    name: Canário A49 no README e no THREAT-MODEL
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Conferir canário (leitura de arquivo, nunca acessar a URL)
+        run: |
+          padrao='https://[a-z0-9.-]*canarytokens\.(org|com)/[A-Za-z0-9/_-]+'
+          url_readme=$(grep -Eo "$padrao" README.md | head -1 || true)
+          url_threat=$(grep -Eo "$padrao" THREAT-MODEL.md | head -1 || true)
+          if [ -n "$url_readme" ] && [ "$url_readme" = "$url_threat" ]; then
+            echo "A49 OK: URL do canário presente e idêntica no README e no THREAT-MODEL (não acessada)."
+            exit 0
+          fi
+          if grep -q "Canary token (A49) — ressalva registrada" README.md \
+             && grep -q "Canary token (A49) — ressalva registrada" THREAT-MODEL.md; then
+            echo "::warning::A49 com ressalva registrada: geração travada, plantio pendente nomeado no README e no THREAT-MODEL."
+            exit 0
+          fi
+          echo "::error::A49: sem URL do canário e sem ressalva registrada no README + THREAT-MODEL."
+          exit 1

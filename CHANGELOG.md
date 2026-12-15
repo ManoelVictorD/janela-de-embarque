@@ -1,0 +1,16 @@
+# Changelog — janela-de-embarque
+
+## 1.0.0 — 2026-12-15
+
+- Lançamento: API livre da hora recomendada de chegada ao aeroporto por
+  aeroporto/dia, cruzando pico previsto, chuva no trajeto e horário do
+  voo, com decomposição, fonte e data.
+- Base embarcada versionada e editável (`data/aeroportos.json`,
+  versão 2026.12.15-1): 18 aeroportos; único fato externo é a dor do
+  pico de dezembro (Brasília ~1,5 milhão no mês, ~51 mil em 22/12).
+- Endpoints `GET/POST /v1/janela`, `/v1/aeroportos`, `/v1/pico`,
+  `/v1/metodologia`, OpenAPI; CLI completa; demo web testável no
+  GitHub Pages com console silencioso.
+- 92 testes + fuzzing do motor; CI bloqueante completa (baseline v2.21,
+  nascimento completo da regra 39 — ressalva do canário A49 registrada
+  no README e no THREAT-MODEL).

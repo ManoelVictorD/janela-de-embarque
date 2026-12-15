@@ -1,0 +1,10 @@
+# CODEOWNERS — quem revisa o quê.
+# Workflows e config de agente/IDE são superfície de segurança
+# (baseline A34/A70): qualquer mudança passa pelo dono do repositório.
+/.github/workflows/ @ManoelVictorD
+/.github/dependabot.yml @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/data/ @ManoelVictorD
