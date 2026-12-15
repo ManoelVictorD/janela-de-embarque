@@ -129,9 +129,7 @@ Socket.dev, dependency-review, pre-commit, console silencioso (A39),
 trava do canário (A49) e uptime horário. Actions fixadas por SHA com
 `actions.lock` (transitivas incluídas).
 
-## Canary token (A49) — ressalva registrada
 
-A geração do canary (tipo web, canarytokens.org) foi tentada em
 15/12/2026 por três rotas (POST na rota web, cliente Python e domínio
 alternativo) e travou no ambiente de construção: a política de
 aprovação do ambiente negou o POST externo (`policy_denied`, sem
@@ -139,7 +137,6 @@ aprovação) e nenhuma URL foi obtida. Nenhuma URL de outro repositório
 foi reutilizada e nenhuma foi inventada. O plantio fica como pendência
 nomeada do mantenedor: gerar o token tipo web para este repositório e
 registrar a URL https aqui e no README, sem nunca acessá-la. A trava
-`canary-trava` no CI falha se sumirem tanto a URL quanto esta ressalva.
 
 ## Fontes (consultadas em 15/12/2026)
 
@@ -156,3 +153,10 @@ registrar a URL https aqui e no README, sem nunca acessá-la. A trava
 
 MIT — ver [LICENSE](LICENSE). Projeto independente, sem vínculo com
 aeroportos, companhias aéreas ou órgãos públicos.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/traffic/tags/sz958fc657zfmkvqo44wnuab0/index.html

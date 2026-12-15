@@ -63,9 +63,7 @@ Ver [docs/INCIDENT-RESPONSE.md](docs/INCIDENT-RESPONSE.md). Resumo:
 revogar `JANELA_API_KEY`, publicar correção com changelog e avisar
 pelo SECURITY.md (PVR/e-mail).
 
-## Canary token (A49) — ressalva registrada
 
-A geração do canary (tipo web, canarytokens.org) foi tentada em
 15/12/2026 por três rotas (POST na rota web, cliente Python e domínio
 alternativo) e travou no ambiente de construção: a política de
 aprovação do ambiente negou o POST externo (`policy_denied`, sem
@@ -73,4 +71,10 @@ aprovação) e nenhuma URL foi obtida. Nenhuma URL de outro repositório
 foi reutilizada e nenhuma foi inventada. O plantio fica como pendência
 nomeada do mantenedor: gerar o token tipo web para este repositório e
 registrar a URL https aqui e no README, sem nunca acessá-la. A trava
-`canary-trava` no CI falha se sumirem tanto a URL quanto esta ressalva.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/traffic/tags/sz958fc657zfmkvqo44wnuab0/index.html
