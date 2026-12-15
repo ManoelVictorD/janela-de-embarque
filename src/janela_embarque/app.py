@@ -134,11 +134,18 @@ def create_app(config: Config | None = None) -> FastAPI:
             return _com_headers(JSONResponse({"detail": "corpo grande demais"}, status_code=413))
         cliente = request.client.host if request.client else "desconhecido"
         if request.url.path.startswith("/v1/") and not limite.permitir(cliente):
-            return _com_headers(JSONResponse({"detail": "muitas consultas; aguarde um minuto"}, status_code=429))
+            return _com_headers(
+                JSONResponse(
+                    {"detail": "muitas consultas; aguarde um minuto"},
+                    status_code=429,
+                )
+            )
         return _com_headers(await call_next(request))
 
     def exigir_chave(x_api_key: str | None) -> None:
-        if cfg.api_key and not hmac.compare_digest((x_api_key or "").encode(), cfg.api_key.encode()):
+        if cfg.api_key and not hmac.compare_digest(
+            (x_api_key or "").encode(), cfg.api_key.encode()
+        ):
             raise HTTPException(status_code=401, detail="chave de API inválida ou ausente")
 
     @app.exception_handler(Exception)

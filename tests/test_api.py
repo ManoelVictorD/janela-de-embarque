@@ -32,10 +32,32 @@ def test_raiz_lista_endpoints(cliente):
     assert any("/v1/janela" in e for e in corpo["endpoints"])
 
 
-def test_openapi_publicado(cliente):
-    spec = cliente.get("/openapi.json").json()
+def test_openapi_publicado():
+    # Docs são opt-in explícito: Config() nasce com docs=False e em
+    # prod o padrão também é desligado (15/12). Publicar o OpenAPI
+    # exige docs=True deliberado, como aqui.
+    cliente = TestClient(create_app(Config(docs=True)))
+    resposta = cliente.get("/openapi.json")
+    assert resposta.status_code == 200
+    spec = resposta.json()
     assert "/v1/janela" in spec["paths"]
     assert "/v1/aeroportos" in spec["paths"]
+
+
+def test_openapi_desligado_por_padrao_e_em_prod(monkeypatch):
+    padrao = TestClient(create_app(Config()))
+    assert padrao.get("/openapi.json").status_code == 404
+    assert padrao.get("/docs").status_code == 404
+    monkeypatch.setenv("JANELA_ENV", "prod")
+    monkeypatch.setenv("JANELA_API_KEY", "chave-de-teste-prod")
+    monkeypatch.delenv("JANELA_DOCS", raising=False)
+    cfg_prod = Config.do_ambiente()
+    assert cfg_prod.docs is False
+    prod = TestClient(create_app(cfg_prod))
+    assert prod.get("/openapi.json").status_code == 404
+    monkeypatch.setenv("JANELA_ENV", "dev")
+    monkeypatch.delenv("JANELA_API_KEY", raising=False)
+    assert Config.do_ambiente().docs is True
 
 
 def test_janela_get_no_pico(cliente):

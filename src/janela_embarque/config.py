@@ -39,5 +39,14 @@ class Config:
             api_key=api_key,
             rate_limit_por_minuto=_inteiro("JANELA_RATE_LIMIT_PER_MINUTE", 120, 1, 10_000),
             max_body_bytes=_inteiro("JANELA_MAX_BODY_BYTES", 65_536, 1_024, 1_048_576),
-            docs=os.environ.get("JANELA_DOCS", "true" if ambiente != "prod" else "false").strip().lower() == "true", # OpenAPI desligada em prod por padrão (15/12)
+            # OpenAPI desligada em prod por padrão (15/12); JANELA_DOCS
+            # explícito (true/false) sempre prevalece sobre o padrão.
+            docs=(
+                os.environ.get(
+                    "JANELA_DOCS", "true" if ambiente != "prod" else "false"
+                )
+                .strip()
+                .lower()
+                == "true"
+            ),
         )
