@@ -21,3 +21,4 @@ reports/
 mutants/
 .stryker-tmp/
 .coverage
+.hypothesis/
