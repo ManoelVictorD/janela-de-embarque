@@ -45,7 +45,7 @@ jobs:
       - run: pip install --no-deps -e .
       - run: ruff check .
       - run: ruff format --check .
-      - run: python -m pytest -q
+      - run: python -m pytest -q --cov=src --cov-report=term-missing
       # Auditoria do ambiente instalado (cobre as transitivas também).
       - run: pip-audit
       - name: CLI demo (smoke test)
