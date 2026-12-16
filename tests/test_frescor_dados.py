@@ -3,6 +3,7 @@
 A marca de frescor é a data já registrada nos dados; o teto de idade
 obriga revisão/atualização em vez de exibir dado velho como atual.
 """
+
 import json
 from datetime import date
 from pathlib import Path
