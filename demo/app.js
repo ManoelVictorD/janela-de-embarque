@@ -177,11 +177,41 @@ function mostrar(resultado) {
   el("json").textContent = JSON.stringify(resultado, null, 2);
 }
 
+
+function isoDeBr(texto) {
+  // Data pt-BR dd/mm/aaaa: <input type="date"> renderiza mm/dd/yyyy e
+  // <input type="time"> renderiza AM/PM conforme o locale do navegador
+  // (inglês em produto pt-BR — auditoria de design 16/12/2026).
+  var m = String(texto).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) { throw new Error("Data do voo inválida: use dd/mm/aaaa (ex.: 22/12/2026)."); }
+  var d = new Date(Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])));
+  if (d.getUTCFullYear() !== Number(m[3]) || d.getUTCMonth() !== Number(m[2]) - 1 ||
+      d.getUTCDate() !== Number(m[1])) {
+    throw new Error("Data do voo inválida: use dd/mm/aaaa (ex.: 22/12/2026).");
+  }
+  return m[3] + "-" + m[2] + "-" + m[1];
+}
+function brDeIso(iso) {
+  var p = iso.split("-");
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+function horaValida(texto) {
+  var m = String(texto).trim().match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+  if (!m) { throw new Error("Hora do voo inválida: use hh:mm em 24h (ex.: 10:30)."); }
+  return m[1] + ":" + m[2];
+}
+function mascara(evento, separador, tamanhos) {
+  var digitos = evento.target.value.replace(/\D/g, "");
+  var partes = [], pos = 0;
+  tamanhos.forEach(function (t) { partes.push(digitos.slice(pos, pos + t)); pos += t; });
+  evento.target.value = partes.filter(Boolean).join(separador);
+}
+
 function pedidoDaTela() {
   return {
     aeroporto: el("aeroporto").value,
-    data: el("data-voo").value,
-    hora_voo: el("hora-voo").value,
+    data: isoDeBr(el("data-voo").value),
+    hora_voo: horaValida(el("hora-voo").value),
     tipo: el("tipo").value,
     chuva_mm: Number(el("chuva").value || 0),
     trajeto_min: Number(el("trajeto").value || 45),
@@ -214,7 +244,7 @@ var CENARIOS = [
 function aplicarCenario(indice) {
   var c = CENARIOS[indice];
   el("aeroporto").value = c.aeroporto;
-  el("data-voo").value = c.data;
+  el("data-voo").value = brDeIso(c.data);
   el("hora-voo").value = c.hora;
   el("tipo").value = c.tipo;
   el("chuva").value = String(c.chuva);
@@ -245,6 +275,8 @@ fetch("demo-data.json")
     el("mensagem").textContent = "Não foi possível carregar os dados da demonstração.";
   });
 
+el("data-voo").addEventListener("input", function (e) { mascara(e, "/", [2, 2, 4]); });
+el("hora-voo").addEventListener("input", function (e) { mascara(e, ":", [2, 2]); });
 el("botao-calcular").addEventListener("click", rodar);
 document.querySelectorAll(".atalhos button").forEach(function (botao) {
   botao.addEventListener("click", function () {

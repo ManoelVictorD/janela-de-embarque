@@ -20,7 +20,7 @@
     </div>
   </div>
   <div class="contadores" aria-label="Resumo da base">
-    <div><strong id="contador-aeroportos">–</strong><span>aeroportos na base</span></div>
+    <div><strong id="contador-aeroportos">18</strong><span>aeroportos na base</span></div>
     <div><strong>22/12</strong><span>pico máximo (BSB)</span></div>
     <div><strong id="contador-calculos">0</strong><span>cálculos aqui</span></div>
   </div>
@@ -56,11 +56,11 @@
       </div>
       <div>
         <label class="rotulo" for="data-voo">Data do voo</label>
-        <input id="data-voo" type="date" value="2026-12-22">
+        <input id="data-voo" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/aaaa" value="22/12/2026">
       </div>
       <div>
         <label class="rotulo" for="hora-voo">Hora do voo</label>
-        <input id="hora-voo" type="time" value="10:30">
+        <input id="hora-voo" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="hh:mm" value="10:30">
       </div>
       <div>
         <label class="rotulo" for="tipo">Tipo de voo</label>
@@ -88,28 +88,90 @@
     <button id="botao-calcular" type="button">Calcular minha janela</button>
     <p id="mensagem" class="mensagem" role="status"></p>
 
-    <div id="resultado" class="resultado" hidden>
+    <div id="resultado" class="resultado">
       <div class="quadro-voo">
         <div class="quadro-linha">
           <span class="quadro-rotulo">SAIR DE CASA ATÉ</span>
-          <strong id="res-sair" class="quadro-hora">--:--</strong>
+          <strong id="res-sair" class="quadro-hora">06:38</strong>
         </div>
         <div class="quadro-linha destaque">
           <span class="quadro-rotulo">CHEGAR AO AEROPORTO ATÉ</span>
-          <strong id="res-chegar" class="quadro-hora">--:--</strong>
+          <strong id="res-chegar" class="quadro-hora">07:38</strong>
         </div>
         <div class="quadro-linha">
           <span class="quadro-rotulo">VOO</span>
-          <strong id="res-voo" class="quadro-hora">--:--</strong>
+          <strong id="res-voo" class="quadro-hora">10:30</strong>
         </div>
       </div>
-      <p id="res-resumo" class="res-resumo"></p>
+      <p id="res-resumo" class="res-resumo">BSB · Brasília/DF — pico máximo registrado (22/12) (nível pico critico). Antecedência recomendada: 172 min. Trajeto ajustado pela chuva: 50 min + 10 de margem.</p>
       <div id="res-barras" class="barras" aria-label="Decomposição da antecedência"></div>
-      <p id="res-comparacao" class="res-comparacao"></p>
+      <p id="res-comparacao" class="res-comparacao">São 67 min a mais que a recomendação genérica (105 min) — é o preço do dia de pico, do horário e das suas condições.</p>
     </div>
 
     <h3>Resposta (JSON, como a API devolve)</h3>
-    <pre id="json" class="json" tabindex="0">{}</pre>
+    <pre id="json" class="json" tabindex="0">{
+  &quot;aeroporto&quot;: {
+    &quot;iata&quot;: &quot;BSB&quot;,
+    &quot;nome&quot;: &quot;Aeroporto Internacional de Brasília&quot;,
+    &quot;cidade&quot;: &quot;Brasília&quot;,
+    &quot;uf&quot;: &quot;DF&quot;,
+    &quot;porte&quot;: &quot;hub&quot;
+  },
+  &quot;voo&quot;: {
+    &quot;data&quot;: &quot;2026-12-22&quot;,
+    &quot;hora&quot;: &quot;10:30&quot;,
+    &quot;tipo&quot;: &quot;domestico&quot;
+  },
+  &quot;pico_do_dia&quot;: {
+    &quot;fator&quot;: 1.9,
+    &quot;rotulo&quot;: &quot;pico máximo registrado (22/12)&quot;,
+    &quot;nivel&quot;: &quot;pico_critico&quot;
+  },
+  &quot;antecedencia_recomendada_min&quot;: 172,
+  &quot;chegar_ao_aeroporto_ate&quot;: &quot;07:38&quot;,
+  &quot;trajeto&quot;: {
+    &quot;minutos_base&quot;: 50,
+    &quot;chuva_mm&quot;: 0,
+    &quot;rotulo_chuva&quot;: &quot;sem chuva prevista no trajeto&quot;,
+    &quot;fator_chuva&quot;: 1,
+    &quot;minutos_ajustados&quot;: 50,
+    &quot;margem_imprevisto_min&quot;: 10
+  },
+  &quot;sair_de_casa_ate&quot;: &quot;06:38&quot;,
+  &quot;decomposicao_antecedencia&quot;: [
+    {
+      &quot;item&quot;: &quot;base domestico em aeroporto hub&quot;,
+      &quot;minutos&quot;: 105
+    },
+    {
+      &quot;item&quot;: &quot;pico do dia — pico máximo registrado (22/12) (fator 1.90)&quot;,
+      &quot;minutos&quot;: 62
+    },
+    {
+      &quot;item&quot;: &quot;voo em horário intermediário movimentado&quot;,
+      &quot;minutos&quot;: 5
+    },
+    {
+      &quot;item&quot;: &quot;bagagem despachada&quot;,
+      &quot;minutos&quot;: 0
+    },
+    {
+      &quot;item&quot;: &quot;check-in no balcão (sem check-in on-line)&quot;,
+      &quot;minutos&quot;: 0
+    },
+    {
+      &quot;item&quot;: &quot;assistência de mobilidade reduzida&quot;,
+      &quot;minutos&quot;: 0
+    }
+  ],
+  &quot;comparacao_dia_normal&quot;: {
+    &quot;recomendacao_generica_min&quot;: 105,
+    &quot;diferenca_min&quot;: 67
+  },
+  &quot;natureza&quot;: &quot;estimativa declarada, editável e versionada — não é dado oficial de aeroporto, companhia aérea ou órgão público&quot;,
+  &quot;versao_dados&quot;: &quot;2026.12.15-1&quot;,
+  &quot;aviso&quot;: &quot;Estimativa declarada a partir de dados embarcados versionados e editáveis — não é recomendação oficial do aeroporto nem da companhia aérea. Confirme sempre o horário limite de check-in e de embarque no seu bilhete.&quot;
+}</pre>
   </section>
 
   <section class="explicacao">
@@ -143,7 +205,7 @@
 </main>
 
 <footer>
-  <p>janela-de-embarque · código aberto · demonstração 100% no navegador · dados <span id="versao-dados">—</span></p>
+  <p>janela-de-embarque · código aberto · demonstração 100% no navegador · dados <span id="versao-dados">2026.12.15-1</span></p>
 </footer>
 <script src="app.js"></script>
 </body>

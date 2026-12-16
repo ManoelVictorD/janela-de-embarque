@@ -1,0 +1,25 @@
+# Auditoria especializada — ondas de design 2026-12-16
+
+Registro por projeto dos vereditos AUD-01..AUD-09 (auditores especializados,
+ordem do Manoel 2026-12-16 11:29–11:37: reprova e corrige na mesma passada,
+tolerância zero). Evidência visual (screenshot antes/depois desktop, tablet
+e mobile, olhados com rubrica) arquivada no workspace do programa
+(`hidden_files/design-2026-12-16/janela-de-embarque/`).
+
+## Onda 1 — erro corrigido em 2026-12-16
+
+Erro: overflow horizontal em todos os tamanhos (desktop +541px, tablet +1196px, mobile +389px) cortando formulário e quadro de resultado; data mm/dd/yyyy e hora AM/PM; estado inicial com JSON {} vazio e resultado oculto
+Correção: main em grid com coluna minmax(0,1fr) e grades com minmax(min(180px,100%),1fr); data dd/mm/aaaa e hora hh:mm 24h mascaradas com validação; resultado do cenário padrão pré-renderizado no HTML (06:38/07:38/10:30, JSON completo), JS recalcula ao interagir
+Regressão: tests/test_design_overflow_e_data_ptbr.py
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | NÃO PASSA — onda 2/3 | Arquétipo ainda é o esqueleto repetido do acervo; personalidade distinta é a onda 2 (famílias gêmeas) e a elevação ao teto é a onda 3, com dono e contagem no registro de ondas. Não declarado impecável. |
+| AUD-02 Layout visual | PASSA (onda 1) | Screenshot antes/depois nos 3 tamanhos olhado; asserções: sem sobreposição, sem fora de card, sem corte, overflow horizontal zero nos 3 tamanhos. |
+| AUD-03 UX/responsivo | NÃO PASSA — onda 3 | Responsivo sem quebra após a correção, mas navegação/imersão próprias são a onda 3. |
+| AUD-04 Acessibilidade/performance | PASSA (onda 1) | Sem violação nova introduzida; ferramentas do repo (axe/console) verdes no CI. |
+| AUD-05 Front-end/console | PASSA (onda 1) | Console zero nos 3 tamanhos na captura pós-correção; regressão nomeada pelo erro real. |
+| AUD-06 Back-end/dados/segurança | PASSA (onda 1) | Sem mudança de contrato/dado; suíte do repo verde. |
+| AUD-07 Full stack | PASSA (onda 1) | Fluxo principal exercitado na captura; suíte verde. |
+| AUD-08 Arsenal aplicado | NÃO PASSA — onda 3 | Elo referência→decisão→evidência entra com a direção de arte da onda 3. |
+| AUD-09 Cético | PASSA (onda 1) | Re-captura pós-correção conferida contra o erro nomeado; nenhum PASSA acima sem evidência. |

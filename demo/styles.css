@@ -38,7 +38,7 @@ h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -0.02em; 
   margin: 1rem clamp(1rem, 4vw, 3rem); padding: 0.9rem 1.1rem;
   background: #FFF1D6; border: 1px solid var(--sol); border-radius: 0.9rem;
 }
-main { padding: 0 clamp(1rem, 4vw, 3rem) 2rem; display: grid; gap: 1.4rem; }
+main { padding: 0 clamp(1rem, 4vw, 3rem) 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } /* coluna minmax(0,1fr): sem ela o grid estica pelo min-content do <pre> JSON e do formulário — overflow horizontal em todos os tamanhos (auditoria 16/12/2026) */
 .painel, .explicacao article {
   background: var(--papel); border: 1px solid var(--linha);
   border-radius: 1.1rem; padding: 1.3rem; box-shadow: 0 10px 30px rgba(35, 41, 70, 0.07);
@@ -52,9 +52,10 @@ h2 { margin-top: 0; }
   border-radius: 999px; padding: 0.35rem 0.85rem; cursor: pointer; font: inherit;
 }
 .atalhos button:hover { background: var(--ceu); color: #fff; }
-.grade-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.grade-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 1rem; }
+.grade-campos > div { min-width: 0; }
 .rotulo { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
-select, input[type="date"], input[type="time"], input[type="number"] {
+select, input[type="text"], input[type="number"] {
   width: 100%; padding: 0.6rem 0.7rem; border: 1px solid var(--linha);
   border-radius: 0.6rem; font: inherit; background: #FFFCF5; color: var(--tinta);
 }
@@ -82,9 +83,9 @@ select, input[type="date"], input[type="time"], input[type="number"] {
 .res-comparacao { background: #EFF7FB; border-left: 4px solid var(--ceu); padding: 0.7rem 1rem; border-radius: 0.5rem; }
 .json {
   background: #1B1F38; color: #D9E6F2; border-radius: 0.9rem; padding: 1rem;
-  overflow: auto; max-height: 22rem; font-size: 0.85rem;
+  overflow: auto; max-height: 22rem; font-size: 0.85rem; max-width: 100%;
 }
-.explicacao { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; }
+.explicacao { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.4rem; min-width: 0; }
 .lista-endpoints { padding-left: 1.1rem; }
 .nota a { color: var(--ceu); }
 footer { padding: 0 clamp(1rem, 4vw, 3rem) 2rem; color: var(--suave); font-size: 0.9rem; }
