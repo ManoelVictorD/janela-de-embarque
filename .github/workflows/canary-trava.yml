@@ -1,8 +1,7 @@
-# Trava do canário (A49/A56, regra 39): o README e o THREAT-MODEL têm
-# que carregar a URL https do canary token — ou, enquanto a geração
-# estiver travada, a ressalva registrada nomeada nos dois arquivos.
-# Verificação só por leitura dos arquivos: a URL do canário NUNCA é
-# acessada por esta trava (acessar dispararia o alarme).
+# Trava do canário A49 (F59): falha se a URL https do canary token não
+# constar no README e no THREAT-MODEL. Menção ao serviço sem URL https
+# não aprova — detector tem que detectar a ausência. Verificação só por
+# leitura dos arquivos; a URL do canário NUNCA é acessada.
 name: Canary trava (A49)
 
 on:
@@ -26,17 +25,11 @@ jobs:
           persist-credentials: false
       - name: Conferir canário (leitura de arquivo, nunca acessar a URL)
         run: |
-          padrao='https://[a-z0-9.-]*canarytokens\.(org|com)/[A-Za-z0-9/_-]+'
-          url_readme=$(grep -Eo "$padrao" README.md | head -1 || true)
-          url_threat=$(grep -Eo "$padrao" THREAT-MODEL.md | head -1 || true)
-          if [ -n "$url_readme" ] && [ "$url_readme" = "$url_threat" ]; then
-            echo "A49 OK: URL do canário presente e idêntica no README e no THREAT-MODEL (não acessada)."
-            exit 0
-          fi
-          if grep -q "Canary token (A49) — ressalva registrada" README.md \
-             && grep -q "Canary token (A49) — ressalva registrada" THREAT-MODEL.md; then
-            echo "::warning::A49 com ressalva registrada: geração travada, plantio pendente nomeado no README e no THREAT-MODEL."
-            exit 0
-          fi
-          echo "::error::A49: sem URL do canário e sem ressalva registrada no README + THREAT-MODEL."
-          exit 1
+          padrao='https://[a-z0-9.-]*canarytokens\.(com|org)/'
+          for arquivo in README.md THREAT-MODEL.md; do
+            if ! grep -Eq "$padrao" "$arquivo"; then
+              echo "::error::FALHOU (A49/F59): URL https do canário ausente em $arquivo — o canário não pode sumir em silêncio."
+              exit 1
+            fi
+            echo "A49 OK: URL https do canário presente em $arquivo (não acessada)."
+          done
