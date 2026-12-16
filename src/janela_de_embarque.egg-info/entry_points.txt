@@ -1,2 +1,0 @@
-[console_scripts]
-janela-de-embarque = janela_embarque.cli:main
