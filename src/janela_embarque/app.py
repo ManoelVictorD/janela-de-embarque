@@ -128,7 +128,7 @@ def create_app(config: Config | None = None) -> FastAPI:
     limite = RateLimit(cfg.rate_limit_por_minuto)
 
     @app.middleware("http")
-    async def protecoes(request: Request, call_next):  # type: ignore[no-untyped-def]
+    async def protecoes(request: Request, call_next):
         tamanho = request.headers.get("content-length")
         if tamanho and tamanho.isdigit() and int(tamanho) > cfg.max_body_bytes:
             return _com_headers(JSONResponse({"detail": "corpo grande demais"}, status_code=413))

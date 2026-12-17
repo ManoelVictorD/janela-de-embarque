@@ -230,7 +230,8 @@ function rodar() {
     calculos += 1;
     el("contador-calculos").textContent = String(calculos);
   } catch (erro) {
-    el("mensagem").textContent = erro.message;
+    el("mensagem").setAttribute("role", "alert");
+    el("mensagem").textContent = "Erro: " + erro.message + " Ajuste os campos e tente de novo.";
   }
 }
 
@@ -272,7 +273,8 @@ fetch("demo-data.json")
     rodar();
   })
   .catch(function () {
-    el("mensagem").textContent = "Não foi possível carregar os dados da demonstração.";
+    el("mensagem").setAttribute("role", "alert");
+    el("mensagem").textContent = "Erro: não foi possível carregar os dados da demonstração. Recarregue a página para tentar de novo.";
   });
 
 el("data-voo").addEventListener("input", function (e) { mascara(e, "/", [2, 2, 4]); });
