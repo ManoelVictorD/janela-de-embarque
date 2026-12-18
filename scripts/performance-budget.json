@@ -1,14 +1,14 @@
 {
-  "budgetBytes": 57759,
-  "measuredBytes": 46207,
+  "budgetBytes": 73623,
+  "measuredBytes": 58898,
   "roots": [
     "src",
     "docs"
   ],
   "perRootBytes": {
-    "src": 29695,
-    "docs": 16512
+    "src": 31594,
+    "docs": 27304
   },
-  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16)",
+  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16; remedido em 2026-12-18 apos a correcao ESP-11 de ambiente fail-closed, que elevou src de 29695 para 31594 bytes)",
   "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
 }
