@@ -94,8 +94,11 @@ PYTHONPATH=src python -m janela_embarque servidor   # API em 127.0.0.1:8000
 JANELA_API_KEY=troque-esta-chave docker compose up --build
 ```
 
-Configuração por ambiente (ver `.env.example`): `JANELA_API_KEY`
-(obrigatória em `JANELA_ENV=prod` — fail-closed; quando definida, as
+Configuração por ambiente (ver `.env.example`): `JANELA_ENV` (allowlist fail-closed: `dev`/`development`/`local`,
+`test`/`teste`, `staging`/`homologacao`/`hml`/`qa` e produção como
+`prod`/`production`/`producao`/`prd`/`live`; valor desconhecido não
+sobe e /docs só nasce ligado em dev), `JANELA_API_KEY`
+(obrigatória em qualquer apelido de produção — fail-closed; quando definida, as
 consultas de janela exigem o header `X-API-Key`),
 `JANELA_RATE_LIMIT_PER_MINUTE`, `JANELA_MAX_BODY_BYTES`, `JANELA_DOCS`,
 `JANELA_DADOS` (caminho alternativo do JSON de aeroportos).

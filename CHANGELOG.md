@@ -2,6 +2,13 @@
 
 ## Não lançado
 
+- Segurança (ESP-11, 18/12/2026): fail-open por apelido de ambiente
+  corrigido — `JANELA_ENV` agora é allowlist com apelidos canonizados
+  (`production`/`producao`/`prd`/`live` são produção e exigem
+  `JANELA_API_KEY`; ambiente desconhecido não sobe; /docs e OpenAPI só
+  em dev explícito, desligados fora dele mesmo com `JANELA_DOCS=true`).
+  Regressão em `tests/test_ambiente_fail_closed.py` (31 casos).
+
 - Fechamento total 17/12/2026 (grupo 8): estados de UI carregando/vazio/erro reais e testados, gate visual no CI (axe critical/serious = 0, console zero, overflow zero, regressão 1440/768/390 com baselines olhadas), correções de contraste/overflow na raiz preservando a identidade, testes antecipatórios (A109), matriz de cobertura (A108) e vereditos de especialistas ESP-01–21 (A110) em docs/ESPECIALISTAS.md.
 
 
