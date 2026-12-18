@@ -1,5 +1,10 @@
 # Changelog — janela-de-embarque
 
+## [Não publicado]
+
+### Adicionado
+- Elevações ESP-01–21 aplicadas (especialistas 2026-12-18): documentação de produto/arquitetura/privacidade/SLO/rollback, release fechada com SBOM e atestação, acessibilidade de teclado, lint/format reais e dependências vigiadas.
+
 ## Não lançado
 
 - Segurança (ESP-11, 18/12/2026): fail-open por apelido de ambiente
