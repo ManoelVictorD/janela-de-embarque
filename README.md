@@ -17,6 +17,10 @@ genérica, seja dia de pico ou dia normal.
 (calculadora no navegador, quadro de embarque com a decomposição —
 nada sai da página)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440.png)
+
 ## Exemplo
 
 Voo doméstico em Brasília, 22/12 às 10:30, chuva de 12 mm e trajeto de
