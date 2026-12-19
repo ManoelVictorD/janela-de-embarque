@@ -65,3 +65,9 @@ visual integral verde nos 3 viewports com screenshots olhados
 desktop/tablet/mobile e comparação com os irmãos do grupo
 (nenhum template recolorido: cada repo mantém metáfora, paleta
 e composição próprias).
+
+## Onda G4 2026-12-19 — classes novas (wf-codeql-linguagens)
+
+- Causa/correcao: matriz CodeQL javascript-typescript+python no job codeql do ci.yml (category por linguagem, build-mode none, security-extended, sem autobuild).
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
