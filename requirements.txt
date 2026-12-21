@@ -1,4 +1,4 @@
 # Dependências de execução do janela-de-embarque (versões fixadas, auditadas — A2).
-fastapi==0.167.0
+fastapi==0.168.0
 uvicorn[standard]==0.56.0
 pydantic==2.14.4
