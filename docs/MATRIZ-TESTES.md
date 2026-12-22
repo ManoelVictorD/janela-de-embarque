@@ -13,8 +13,8 @@ do programa (40 camadas) e baseline v2.21.
 | 4 | Contrato/API | OpenAPI publicado e testado (`/openapi.json` com as rotas); GET≡POST cobrado por teste |
 | 5 | Sistema | Fluxo completo: CLI e API devolvem a mesma janela do cenário BSB 22/12 |
 | 6 | E2E/UI | Demo no Chromium headless (console_check) clicando cenários e calculando |
-| 7 | Acessibilidade | HTML semântico, labels ligados aos campos, foco visível, contraste tinta/creme; GAP nomeado: auditoria axe automatizada — dono mantenedor, prazo próximo ciclo |
-| 8 | Visual/regressão | Identidade conferida por teste (paleta própria); GAP nomeado: screenshot diff — dono mantenedor, prazo próximo ciclo |
+| 7 | Acessibilidade | axe-core automatizado no job `visual-gate` do CI (`scripts/visual-check.mjs`, teto 0 violações critical/serious em `scripts/visual-check.json`, 3 viewports 1440/768/390), além de HTML semântico, labels e foco visível (ESP-14, 22/12/2026) |
+| 8 | Visual/regressão | Screenshot diff contra baselines versionadas nos 3 viewports 1440/768/390 no job `visual-gate` do CI (`scripts/visual-check.mjs`, console zero e overflow zero no mesmo gate) (ESP-14, 22/12/2026) |
 | 9 | Performance | Motor O(1) sem I/O por consulta; demo estática sem recursos externos |
 | 10 | Carga | Rate limit por IP testado (429); sem estado compartilhado além da janela de limite |
 | 11 | Estresse | Tetos de corpo (413), faixas fechadas de entrada e teto de antecedência testados |
@@ -27,8 +27,8 @@ do programa (40 camadas) e baseline v2.21.
 | 18 | Secret scan | Gitleaks (histórico) + TruffleHog --results=verified,unknown + pre-commit + push protection |
 | 19 | Fuzz | Atheris 60 s no CI sobre o motor com entradas adversariais |
 | 20 | Pentest | N/A autenticado — sem login/dados (ASVS L1); testes adversariais cobrem a superfície pública |
-| 21 | Mutação | GAP nomeado: mutation testing do motor — dono mantenedor, prazo próximo ciclo |
-| 22 | Property-based | Invariantes no fuzz (antecedência entre piso e teto, formato de hora); GAP nomeado: Hypothesis dedicado — dono mantenedor, prazo próximo ciclo |
+| 21 | Mutação | mutmut 3.10.0 sobre `janela_embarque.core.janela` no workflow agendado `elevacao.yml`, com break em `scripts/check_mutation.py` (ESP-14, 22/12/2026) |
+| 22 | Property-based | Gerador com semente fixa em `tests/test_property_based.py` executando no CI (pytest): 400 casos por propriedade, antecedência entre piso e teto, monotonicidade de bagagem, check-in, mobilidade e chuva, ordem sair, chegar e voo, internacional nunca abaixo do doméstico (ESP-14, 22/12/2026) |
 | 23 | Snapshot | Resposta do cenário BSB 22/12 fixada por teste (172 min, 07:38) |
 | 24 | Compatibilidade | Python 3.12; demo HTML/CSS/JS sem framework, testada em Chromium |
 | 25 | Dispositivo | Layout responsivo com grade fluida; sem sensores nem touch especial |
@@ -65,10 +65,14 @@ passada seguinte sem descer o já alcançado.
 |---|---|
 | Coverage threshold (A82) | pytest-cov fail_under=92 (medido 92%); roda no CI de push |
 | Mutação (A83) | mutmut src/janela_embarque/core/janela.py; break em stryker.conf.json / scripts/check_mutation.py; workflow agendado `elevacao.yml` |
-| Axe/a11y (A84) | PAUSA DE DESIGN (10:26, 16/12/2026): aguardando — medição local feita, nenhuma mudança de interface aplicada nesta passada |
-| Regressão visual (A85) | PAUSA DE DESIGN: aguardando — baseline não versionada nesta passada |
+| Axe/a11y (A84) | axe-core no job `visual-gate` do CI via `scripts/visual-check.mjs`, teto 0 critical/serious (fechado em 22/12/2026, ESP-14) |
+| Regressão visual (A85) | baselines versionadas e screenshot diff 1440/768/390 no job `visual-gate` do CI (fechado em 22/12/2026, ESP-14) |
 | Performance (A86) | PAUSA DE DESIGN: budget de interface aguardando; medição local registrada no relatório da onda 4 |
 | Frescor (A87) | frescor: aeroportos atualizado_em, teto 180d |
 | innerHTML (A88) | zero atribuições em src (DOM/textContent ou framework) |
 | Monolito UI (A89) | nenhum arquivo de UI >800 linhas (conferido na onda 4) |
 | Snapshot local (A90) | trabalho a partir de clone com `.git` no HEAD remoto confirmado via API; push com parent = HEAD da hora |
+
+Fechamento ESP-14 de 22/12/2026 (frente B2): linhas 7, 8 e 21 fechadas
+com evidência real já executando no CI citada na linha; linha 22
+fechada com teste novo de property-based com semente no CI.
