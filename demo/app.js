@@ -10,7 +10,7 @@ var BASE = {
 var MINIMO = { domestico: 60, internacional: 120 };
 var TETO = 300;
 var AVISO = "Estimativa declarada a partir de dados embarcados versionados e " +
-  "editáveis — não é recomendação oficial do aeroporto nem da companhia aérea. " +
+  "editáveis, não é recomendação oficial do aeroporto nem da companhia aérea. " +
   "Confirme sempre o horário limite de check-in e de embarque no seu bilhete.";
 
 var dados = null;
@@ -46,10 +46,10 @@ function nivelDoFator(fator) {
 
 function extraHorario(horaDecimal) {
   if (horaDecimal >= 5.5 && horaDecimal < 9.5) {
-    return [15, "voo no pico da manhã (05:30–09:30)"];
+    return [15, "voo no pico da manhã (05:30 a 09:30)"];
   }
   if (horaDecimal >= 16.5 && horaDecimal < 20.5) {
-    return [15, "voo no pico do fim de tarde (16:30–20:30)"];
+    return [15, "voo no pico do fim de tarde (16:30 a 20:30)"];
   }
   if ((horaDecimal >= 9.5 && horaDecimal < 11.5) ||
       (horaDecimal >= 13.5 && horaDecimal < 16.5)) {
@@ -115,7 +115,7 @@ function calcular(pedido) {
     sair_de_casa_ate: horaDe(sair),
     decomposicao_antecedencia: [
       { item: "base " + pedido.tipo + " em aeroporto " + aero.porte, minutos: base },
-      { item: "pico do dia — " + pico[1] + " (fator " + pico[0].toFixed(2) + ")", minutos: extraPico },
+      { item: "pico do dia, " + pico[1] + " (fator " + pico[0].toFixed(2) + ")", minutos: extraPico },
       { item: extraHora[1], minutos: extraHora[0] },
       { item: "bagagem despachada", minutos: extraBagagem },
       { item: "check-in no balcão (sem check-in on-line)", minutos: extraCheckin },
@@ -138,7 +138,7 @@ function mostrar(resultado) {
   el("res-voo").textContent = resultado.voo.hora;
   el("res-resumo").textContent =
     resultado.aeroporto.iata + " · " + resultado.aeroporto.cidade + "/" +
-    resultado.aeroporto.uf + " — " + resultado.pico_do_dia.rotulo +
+    resultado.aeroporto.uf + ", " + resultado.pico_do_dia.rotulo +
     " (nível " + resultado.pico_do_dia.nivel.replace("_", " ") + "). " +
     "Antecedência recomendada: " + resultado.antecedencia_recomendada_min +
     " min. Trajeto ajustado pela chuva: " + resultado.trajeto.minutos_ajustados +
@@ -172,7 +172,7 @@ function mostrar(resultado) {
   el("res-comparacao").textContent = dif > 0
     ? "São " + dif + " min a mais que a recomendação genérica (" +
       resultado.comparacao_dia_normal.recomendacao_generica_min +
-      " min) — é o preço do dia de pico, do horário e das suas condições."
+      " min), é o preço do dia de pico, do horário e das suas condições."
     : "Igual à recomendação genérica: dia e horário sem pico.";
   el("json").textContent = JSON.stringify(resultado, null, 2);
 }
@@ -264,7 +264,7 @@ fetch("demo-data.json")
     dados.aeroportos.forEach(function (item) {
       var opcao = document.createElement("option");
       opcao.value = item.iata;
-      opcao.textContent = item.iata + " — " + item.cidade + "/" + item.uf;
+      opcao.textContent = item.iata + ", " + item.cidade + "/" + item.uf;
       seletor.appendChild(opcao);
     });
     seletor.value = "BSB";

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="janela-de-embarque: a hora recomendada de chegada ao aeroporto por aeroporto e dia, cruzando pico de dezembro, chuva no trajeto e horário do voo.">
-<title>janela-de-embarque — chegue na hora certa, nem cedo demais</title>
+<title>janela-de-embarque: chegue na hora certa, nem cedo demais</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
@@ -22,7 +22,7 @@
     <span class="selo" aria-hidden="true">✈</span>
     <div>
       <h1>janela-de-embarque</h1>
-      <p>Dia de pico não é dia normal — a sua hora de chegada também não deveria ser</p>
+      <p>Dia de pico não é dia normal, a sua hora de chegada também não deveria ser</p>
     </div>
   </div>
   <div class="contadores" aria-label="Resumo da base">
@@ -36,7 +36,7 @@
   <strong>Dezembro é pico recorde:</strong> só Brasília espera cerca de
   <strong>1,5 milhão de passageiros</strong> no mês, com pico de cerca de
   <strong>51 mil em 22/12</strong>. A recomendação genérica trata esse dia
-  como um dia qualquer — esta janela, não. Estimativa declarada, com
+  como um dia qualquer, esta janela, não. Estimativa declarada, com
   dados versionados e editáveis; o cálculo roda <strong>só no seu navegador</strong>.
 </div>
 
@@ -109,9 +109,9 @@
           <strong id="res-voo" class="quadro-hora">10:30</strong>
         </div>
       </div>
-      <p id="res-resumo" class="res-resumo">BSB · Brasília/DF — pico máximo registrado (22/12) (nível pico critico). Antecedência recomendada: 172 min. Trajeto ajustado pela chuva: 50 min + 10 de margem.</p>
+      <p id="res-resumo" class="res-resumo">BSB · Brasília/DF, pico máximo registrado (22/12) (nível pico critico). Antecedência recomendada: 172 min. Trajeto ajustado pela chuva: 50 min + 10 de margem.</p>
       <div id="res-barras" class="barras" aria-label="Decomposição da antecedência"></div>
-      <p id="res-comparacao" class="res-comparacao">São 67 min a mais que a recomendação genérica (105 min) — é o preço do dia de pico, do horário e das suas condições.</p>
+      <p id="res-comparacao" class="res-comparacao">São 67 min a mais que a recomendação genérica (105 min), é o preço do dia de pico, do horário e das suas condições.</p>
     </div>
 
     <h3>Resposta (JSON, como a API devolve)</h3>
@@ -150,7 +150,7 @@
       &quot;minutos&quot;: 105
     },
     {
-      &quot;item&quot;: &quot;pico do dia — pico máximo registrado (22/12) (fator 1.90)&quot;,
+      &quot;item&quot;: &quot;pico do dia, pico máximo registrado (22/12) (fator 1.90)&quot;,
       &quot;minutos&quot;: 62
     },
     {
@@ -174,9 +174,9 @@
     &quot;recomendacao_generica_min&quot;: 105,
     &quot;diferenca_min&quot;: 67
   },
-  &quot;natureza&quot;: &quot;estimativa declarada, editável e versionada — não é dado oficial de aeroporto, companhia aérea ou órgão público&quot;,
+  &quot;natureza&quot;: &quot;estimativa declarada, editável e versionada, não é dado oficial de aeroporto, companhia aérea ou órgão público&quot;,
   &quot;versao_dados&quot;: &quot;2026.12.15-1&quot;,
-  &quot;aviso&quot;: &quot;Estimativa declarada a partir de dados embarcados versionados e editáveis — não é recomendação oficial do aeroporto nem da companhia aérea. Confirme sempre o horário limite de check-in e de embarque no seu bilhete.&quot;
+  &quot;aviso&quot;: &quot;Estimativa declarada a partir de dados embarcados versionados e editáveis, não é recomendação oficial do aeroporto nem da companhia aérea. Confirme sempre o horário limite de check-in e de embarque no seu bilhete.&quot;
 }</pre>
   </section>
 
@@ -186,7 +186,7 @@
       <p>Base por tipo de voo e porte do aeroporto, mais o extra do
       <strong>pico do dia</strong> (22/12 é o maior), o extra do horário
       de pico, bagagem e check-in no balcão. A <strong>chuva estica o
-      trajeto</strong>, não a antecedência dentro do aeroporto — por isso
+      trajeto</strong>, não a antecedência dentro do aeroporto, por isso
       ela mexe na hora de sair de casa.</p>
     </article>
     <article>
@@ -201,8 +201,7 @@
     <article>
       <h2>Limite honesto</h2>
       <p>É <strong>estimativa declarada</strong> sobre dados embarcados
-      versionados e editáveis (<span class="mono">data/aeroportos.json</span>) —
-      não é recomendação oficial do aeroporto nem da companhia. Confirme
+      versionados e editáveis (<span class="mono">data/aeroportos.json</span>), não é recomendação oficial do aeroporto nem da companhia. Confirme
       sempre o horário limite de check-in e embarque no bilhete.</p>
       <p class="nota">Projeto de código aberto (MIT):
       <a href="https://github.com/ManoelVictorD/janela-de-embarque">github.com/ManoelVictorD/janela-de-embarque</a></p>
