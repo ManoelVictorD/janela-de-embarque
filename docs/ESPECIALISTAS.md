@@ -44,3 +44,18 @@ seria NÃO PASSA do próprio especialista.
 - N/A por superfície inexistente nomeada: authelia: API livre sem login; kyverno: sem K8s; tradingview: sem série; lvgl: sem embarcado; RAG: sem documento.
 - Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) NÃO é referência aprovada e não foi usada.
 - Testes antecipatórios inseridos: metamórfico (chuva/bagagem nunca reduzem), timezone/virada de dia, combinatorial (tipo × chuva × bagagem) (suíte do repo).
+
+## ESP-01 aplicado e verificado em 2026-12-25 (passada das 06:15, grupo E)
+
+ESP-01 produto aplicado e verificado neste commit, filho direto do HEAD
+base `6332b5eb76c86606fc288b0e9f8d693dd3232376` relido no remoto antes da edição. As sete práticas do
+catálogo ESP-01, incluindo as inserções de 19 a 25/12, estão em
+`docs/PRODUTO.md` com conteúdo específico deste produto: feature toggles
+com ciclo de vida, árvore de oportunidade e solução com North Star
+registrada sem telemetria afirmada, Kano hipotético sem amostra com as
+classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3
+ordenado, pré-mortem com dono, mapeamento de suposições com teste do
+quadrante importante sem evidência e mapa de impacto com ator, impacto,
+entregável e suposição testável. Nenhum número, usuário, métrica ou
+amostra inventado: hipótese registrada como hipótese. Vereditos
+existentes das demais disciplinas preservados sem alteração nesta passada.

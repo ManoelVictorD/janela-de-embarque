@@ -17,3 +17,91 @@ ponta a ponta por um usuário novo seguindo o "Como usar".
   (ver PRIVACY.md quando aplicável).
 - Acessível por teclado, com foco visível e movimento reduzido.
 - Regressão coberta por teste automatizado no CI.
+
+## ESP-01 Produto: feature toggles com ciclo de vida (2026-12-25)
+
+Nenhum toggle de experimento ativo hoje, sem hipótese de experimento ligada e sem métrica de guarda coletada. Todo toggle novo nasce registrado com tipo (release, experimento, operação com kill switch ou permissão), dono, prazo de remoção e teste nos dois estados antes de ligar. Experimento só liga com hipótese e métrica de guarda escritas antes. Fonte: Hodgson e Fowler, Feature Toggles, martinfowler.com.
+
+Toggle candidato nomeado: aeroporto recém coberto, tipo release, dono mantenedor, remoção após entrar com fonte e data conferidas, teste nos dois estados (aeroporto fora e dentro da base). Kill switch de operação: retirar o aeroporto da resposta se a fonte de pico for revogada.
+
+## ESP-01 Produto: árvore de oportunidade e solução (OST)
+
+North Star (definição registrada, sem telemetria afirmada): recomendações de hora de chegada por aeroporto e dia com decomposição completa entendidas, definição registrada sem telemetria coletada hoje e medição apenas local quando houver.
+
+Oportunidades a partir da dor real:
+- recomendação genérica de chegada não distingue dia de pico de dia normal em dezembro
+- chuva no trajeto e tempo de deslocamento ficam fora da conta que o passageiro recebe
+- número único sem decomposição não gera confiança para sair mais cedo
+- pico previsto por aeroporto muda por dia e ninguém mostra a fonte nem a data
+
+Soluções comparadas:
+
+| Solução | Decisão | Motivo |
+|---|---|---|
+| API livre por aeroporto e dia cruzando pico previsto, chuva e horário do voo, com decomposição, fonte e data | adotada | mostra de onde cada minuto veio e distingue o dia de pico |
+| recomendação fixa de duas ou três horas para todos | descartada | é justamente a recomendação genérica que falha no pico |
+| mapa de trânsito em tempo real como única fonte | descartada por enquanto | sem fonte estável e gratuita, prometeria tempo real que não confirma |
+| cadastro com voo e telefone para alerta | descartada | exigiria dado pessoal para conta que a consulta resolve |
+
+Hipótese: ver a decomposição minuto a minuto faz o passageiro aceitar sair mais cedo no dia de pico. Teste de suposição: pessoa consulta Brasília em 22/12 e explica por que a hora recomendada é mais cedo que num dia normal; limiar hipotético de citar pico ou chuva sem ajuda. Sem amostra coletada.
+
+## ESP-01 Produto: Kano (hipótese, sem amostra)
+
+Classificação hipotética de produto, sem questionário aplicado, sem par funcional e disfuncional coletado e sem coeficiente inventado. Regra de decisão: funcionalidade da classe obrigatória incompleta reprova o lançamento; item das classes indiferente e reversa só permanece ou é recusado com a justificativa registrada na tabela. Fonte: Kano, Seraku, Takahashi e Tsuji, Attractive Quality and Must-Be Quality, 1984.
+
+| Funcionalidade | Classe Kano | Justificativa |
+|---|---|---|
+| decomposição completa de cada minuto recomendado | obrigatória | número sem origem não muda comportamento |
+| fonte e data junto à recomendação | obrigatória | pico previsto sem proveniência vira chute |
+| pico previsto por aeroporto e dia | desempenho | quanto mais aeroporto coberto, mais útil a janela |
+| chuva no trajeto e tempo de deslocamento na conta | desempenho | trajeto pior pede chegada mais cedo, de forma proporcional |
+| calculadora no navegador sem nada sair da página | atrativa | consulta sem entregar voo nem trajeto |
+| quadro de embarque com a decomposição visual | atrativa | lê como painel de aeroporto, não como fórmula |
+| resposta em JSON para outros sistemas | indiferente | útil para integrar, não decide uso direto; mantida por ser API |
+| porte do aeroporto na resposta | indiferente | contexto de leitura; justificado sem virar regra |
+| promessa de não perder o voo | reversa | criaria garantia falsa; recusada |
+| hora única sem decomposição nem fonte | reversa | voltaria à recomendação genérica; recusada |
+
+## ESP-01 Produto: CD3 (custo de atraso dividido pela duração)
+
+Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto (unidade relativa de 1 a 10), sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão, com recálculo quando escopo ou prazo mudar. Fonte: Donald G. Reinertsen, The Principles of Product Development Flow, 2009.
+
+| Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
+|---|---:|---:|---:|
+| aviso de frescor vencido da previsão de pico | 9 | 1 | 9,00 |
+| exemplo guiado de dia de pico contra dia normal | 8 | 1 | 8,00 |
+| cobertura de novos aeroportos com fonte confirmada | 10 | 2 | 5,00 |
+| margem por bagagem despachada e voo internacional | 7 | 2 | 3,50 |
+| histórico de pico previsto contra realizado quando houver fonte | 6 | 3 | 2,00 |
+
+## ESP-01 Produto: pré-mortem
+
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, escritas antes da discussão, agrupadas e convertidas em mitigação, sinal de alerta precoce ou decisão registrada com dono. Fonte: Gary Klein, Performing a Project Premortem, Harvard Business Review, setembro de 2007.
+
+- Causa: passageiro perde o voo achando que a hora recomendada era garantia. Resposta: mitigação: recomendação rotulada como estimativa com decomposição; dono: mantenedor.
+- Causa: pico previsto muda e a base fica velha na semana do Natal. Resposta: sinal precoce: fonte e data visíveis; decisão: revisar a previsão a cada coleta; dono: mantenedor.
+- Causa: chuva informada é lida como previsão oficial do produto. Resposta: mitigação: chuva rotulada como entrada do usuário; dono: mantenedor.
+- Causa: fuso ou virada de dia desloca a janela em uma hora. Resposta: mitigação: testes de timezone e virada de dia na suíte; dono: mantenedor.
+- Causa: aeroporto pequeno recebe margem de hub sem aviso. Resposta: mitigação: porte declarado na resposta; dono: mantenedor.
+
+## ESP-01 Produto: mapeamento de suposições
+
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e por evidência observável. Opinião sem observação conta como ausência de evidência. O quadrante importante e sem evidência é testado primeiro, e a decisão de perseverar, pivotar ou encerrar fica registrada com o resultado do teste quando ele rodar. Fonte: David J. Bland e Alexander Osterwalder, Testing Business Ideas, Strategyzer.
+
+| Suposição | Tipo | Importância | Evidência observável | Teste | Decisão registrada |
+|---|---|---|---|---|---|
+| passageiro quer hora de chegada do dia, não recomendação genérica | desejabilidade | alta | sem evidência observável | teste do quadrante importante sem evidência: consultar dia de pico e explicar a diferença | perseverar se citar pico ou chuva; pivotar a decomposição se não citar |
+| pico previsto por aeroporto é localizável em fonte pública | factibilidade | alta | parcial, fonte e data por recomendação | revisar a base a cada coleta de dezembro | perseverar sem inventar pico onde não há fonte |
+| API gratuita sustenta manutenção sem receita | viabilidade | média | sem evidência observável | medir esforço de atualização da base de aeroportos | perseverar enquanto couber em uma passada |
+| decomposição gera confiança para sair mais cedo | desejabilidade | alta | sem evidência observável | teste de explicação da hora recomendada | pivotar para comparação com dia normal se não convencer |
+
+## ESP-01 Produto: mapa de impacto
+
+Objetivo mensurável: toda recomendação com decomposição, fonte e data, distinguindo dia de pico de dia normal, conferida na API e na calculadora do navegador. Sem entrega órfã de objetivo, ator e impacto. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento. Fonte: Gojko Adzic, Impact Mapping, gojko.net.
+
+| Ator | Impacto (mudança de comportamento observável) | Entregável | Suposição testável |
+|---|---|---|---|
+| passageiro | sai mais cedo no dia de pico porque entende de onde veio cada minuto | janela por aeroporto e dia com decomposição | suposição testável: ele explica a diferença para um dia normal |
+| mantenedor | atualiza pico previsto só com fonte localizada | base com fonte e data por aeroporto | suposição testável: aeroporto sem fonte não ganha pico inventado |
+| sistema que integra a API | consome a janela em JSON com a mesma decomposição | endpoint versionado com fonte e data | suposição testável: a resposta traz os fatores separados |
+| companhia aérea | recebe passageiro mais cedo no pico, sem promessa do produto | recomendação rotulada como estimativa | suposição testável: nenhum texto promete embarque garantido |
