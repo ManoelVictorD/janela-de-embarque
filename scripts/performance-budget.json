@@ -1,14 +1,14 @@
 {
-  "budgetBytes": 73623,
-  "measuredBytes": 58898,
+  "budgetBytes": 95342,
+  "goal": "manter abaixo do budget; elevar somente com nova medição registrada",
+  "measuredBytes": 76273,
+  "method": "soma de bytes de src/docs/web/public existentes na árvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16; remedido em 2026-12-25 após o crescimento intencional da documentação de produto e de especialistas, que elevou docs de 27304 para 44679 bytes, com src em 31594 bytes)",
+  "perRootBytes": {
+    "docs": 44679,
+    "src": 31594
+  },
   "roots": [
     "src",
     "docs"
-  ],
-  "perRootBytes": {
-    "src": 31594,
-    "docs": 27304
-  },
-  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16; remedido em 2026-12-18 apos a correcao ESP-11 de ambiente fail-closed, que elevou src de 29695 para 31594 bytes)",
-  "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
+  ]
 }
