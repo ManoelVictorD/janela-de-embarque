@@ -12,8 +12,8 @@ from datetime import date, time
 
 import pytest
 
-from janela_embarque.core.janela import EntradaInvalida, calcular_janela
 from janela_embarque.cli import main
+from janela_embarque.core.janela import EntradaInvalida, calcular_janela
 from janela_embarque.encerramento import PRAZO_DRENAGEM_S, opcoes_servidor
 
 PICO = dict(aeroporto="BSB", dia=date(2026, 12, 22), hora_voo=time(10, 30))
