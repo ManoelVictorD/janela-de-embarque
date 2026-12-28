@@ -66,18 +66,12 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `f282f78de11d9b469d8
 
 ## A187 em 28/12/2026: ESP-08 a ESP-14
 
-Passada diária sobre o API de hora recomendada de chegada ao aeroporto, base lida antes da aplicação e
-HEAD remoto conferido antes do push. ESP-08 N/A nomeado: nenhum Electron
-real neste repo, dependência nem empacotamento de desktop, molde em
-documentação não é superfície. ESP-09 N/A nomeado: nenhum firmware nem
-dispositivo neste repo, nenhuma interface de rede ou depuração de
-dispositivo para desativar. ESP-10 PASSA: uvicorn com drenagem declarada de 10 segundos no CLI e no contêiner, provada no teste de lista de verificação. ESP-11 N/A nomeado: busca no código
-não achou redirecionamento controlado por parâmetro ou entrada; o único
-destino de navegação programática, quando existe, é a própria página no
-frame-buster, sem destino externo vindo de entrada. ESP-12 PASSA:
-docs/BUILD-CONFIG.md novo, amarrado aos 15 workflows reais e
-às ferramentas neles presentes, com achados triados. ESP-13 PASSA:
-encarregado pelo tratamento indicado no PRIVACY.md a partir do fluxo
-real, pelo canal já existente no projeto. ESP-14 PASSA: teste novo
-baseado em lista de verificação sobre antecedência no pico com drenagem no encerramento, com lista e cobertura
-declaradas no próprio teste e rodando na suíte do repo.
+Aqui há API de verdade, então o ESP-10 foi código e não decisão de
+ausência: uvicorn passou a declarar drenagem de 10 segundos no CLI e no
+contêiner, parando de aceitar e concluindo o que está em andamento
+dentro do prazo. ESP-08 N/A, nenhum Electron. ESP-09 N/A, nenhum
+firmware. ESP-11 N/A, nenhum parâmetro da consulta vira destino de
+redirecionamento. Completam a passada docs/BUILD-CONFIG.md conforme os
+workflows reais (ESP-12), encarregado no PRIVACY.md a partir das
+consultas não gravadas (ESP-13) e teste de lista de verificação que
+amarra janela de chegada e opções de drenagem (ESP-14).
