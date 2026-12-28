@@ -82,9 +82,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "servidor":
         import uvicorn
 
-        uvicorn.run(
-            "janela_embarque.app:create_app", factory=True, host="127.0.0.1", port=args.porta
-        )
+        from .encerramento import opcoes_servidor
+
+        try:
+            opcoes = opcoes_servidor(args.porta)
+        except ValueError as exc:
+            print(f"Erro: {exc}", file=sys.stderr)
+            return 2
+        uvicorn.run(**opcoes)
         return 0
     parser.print_help()
     return 0
