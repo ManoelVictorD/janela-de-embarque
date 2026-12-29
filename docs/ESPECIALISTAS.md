@@ -75,3 +75,15 @@ redirecionamento. Completam a passada docs/BUILD-CONFIG.md conforme os
 workflows reais (ESP-12), encarregado no PRIVACY.md a partir das
 consultas não gravadas (ESP-13) e teste de lista de verificação que
 amarra janela de chegada e opções de drenagem (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro da passada |
+|---|---|---|
+| ESP-15 | N/A | A demonstração não carrega imagem raster de conteúdo: busca por img, picture e fundo não encontrou elemento, e a captura da interface mora no README. Sem essa superfície, srcset e sizes não se aplicam. |
+| ESP-16 | PASSA | Título único e descritivo já presente na demonstração, nomeando chegar na hora certa sem cedo demais. |
+| ESP-17 | PASSA | A espera de seletor da QA visual e o arquivo ilegível do check-links passaram a declarar no lugar por que seguir não aprova nada sozinho. |
+| ESP-18 | PASSA | O .env.example existente foi completado com JANELA_DADOS, VISUAL_TOOLS_DIR, CHROME_PATH, CHROMIUM_EXECUTABLE e CI, sem valor real novo; a proteção de .env no .gitignore já existia e foi conferida. |
+| ESP-19 | PASSA | dependency-review.yml conferido: só em pull_request, fail-on-severity high e action fixada por SHA completo. |
+| ESP-20 | PASSA | Critério de chamado próprio no docs/SLO.md, preso a janela de embarque errada e chave da API exposta. |
+| ESP-21 | N/A | Nenhum treino e nenhuma inferência: a janela calculada sai de regra declarada sobre horário e deslocamento, sem modelo servido. |
