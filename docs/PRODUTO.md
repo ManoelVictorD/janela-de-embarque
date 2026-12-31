@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: o prazo nomeado é a janela de entrega declarada da próxima versão, fechada antes do pico de embarques de fim de ano que o próprio produto trata, quando aeroporto cheio e chuva no trajeto tornam a recomendação genérica mais perigosa. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- hora recomendada de chegada calculada por aeroporto e dia, com pico previsto e chuva no trajeto, porque recomendação igual em dia de pico e dia normal é o defeito que o produto existe para corrigir.
+- decomposição dos minutos com fonte e data de cada parcela, porque número sem explicação não é auditável por agência nem por companhia.
+- recusa de responder com dado vencido em vez de chutar horário, porque horário velho apresentado como atual faz passageiro perder voo.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- aviso quando a hora recomendada mudar depois da primeira consulta, porque protege quem já se programou, sem impedir a primeira resposta.
+- API por aeroporto e dia para integração de agência e companhia, porque amplia o alcance, mas a calculadora já entrega a decisão ao viajante.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- quadro de embarque para exibir ao passageiro, porque vitrine bonita para o balcão, dispensável para a conta estar certa.
+- comparação entre aeroportos da mesma cidade, porque ajuda quem pode trocar de aeroporto, nicho dentro da janela.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- reserva de transporte até o aeroporto: exclusão registrada: vender traslado é outro negócio, fora desta versão.
+- previsão de atraso do voo em si: exclusão registrada: o produto calcula chegada, não opera a malha aérea.
+
+Na reta final do pico, quadro de exibição e comparação entre aeroportos saem primeiro; decomposição auditável e recusa com dado vencido não saem. Escopo encolhe, a data do pico não, e reclassificação só com registro escrito aqui.
