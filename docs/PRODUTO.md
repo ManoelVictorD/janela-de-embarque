@@ -178,3 +178,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - previsão de atraso do voo em si: exclusão registrada: o produto calcula chegada, não opera a malha aérea.
 
 Na reta final do pico, quadro de exibição e comparação entre aeroportos saem primeiro; decomposição auditável e recusa com dado vencido não saem. Escopo encolhe, a data do pico não, e reclassificação só com registro escrito aqui.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| aviso quando a hora recomendada mudar depois da primeira consulta | 800 | 3 | 70% | 3 | 560 | quem já se programou é quem mais perde se o pico mudar e ninguém avisar |
+| API por aeroporto e dia para agência e companhia | 400 | 2 | 80% | 2 | 320 | integração leva a recomendação auditável para onde a passagem é vendida |
+| chuva no trajeto com fonte alternativa quando a principal cair | 600 | 2 | 60% | 3 | 240 | sem chuva no trajeto a decomposição perde a parcela que mais varia |
+| comparação entre aeroportos da mesma cidade | 350 | 1 | 80% | 2 | 140 | quem pode trocar de aeroporto ganha opção real em dia de pico |
+| quadro de embarque para exibir ao passageiro | 250 | 0,5 | 90% | 1 | 112,5 | vitrine de balcão bonita, mas não melhora a hora calculada |
+
+Ordenação resultante: 1º aviso quando a hora recomendada mudar depois da primeira consulta (560); 2º API por aeroporto e dia para agência e companhia (320); 3º chuva no trajeto com fonte alternativa quando a principal cair (240); 4º comparação entre aeroportos da mesma cidade (140); 5º quadro de embarque para exibir ao passageiro (112,5). Limiar de corte deste ciclo: RICE de pelo menos 190; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Hora de chegada que o viajante entende e a agência consegue auditar, minuto a minuto, em dia de pico e em dia normal.
+Resultados-chave: (1) linha de base hoje, recomendação com decomposição, fonte e data entregues, sem aviso de mudança posterior; meta, aviso entregue ou registrado como inviável sem dado pessoal, com a razão escrita. (2) linha de base hoje, nenhuma contagem publicada de aeroportos cobertos com fonte conferida; meta, contagem publicada e 100% das respostas com fonte e data de cada parcela. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com CI verde e recusa mantida quando o dado vencer.
+Sem telemetria de consulta hoje, o OKR mede cobertura provada, proveniência e entrega, nunca passageiro atendido inventado.
